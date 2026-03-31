@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantity Measurement App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<main class="app-shell">
+    <section id="authScreen" class="screen auth-screen">
+        <nav class="top-nav auth-nav">
+            <div class="nav-links">
+                <button id="navSignupBtn" class="nav-link nav-link-active" type="button">Sign Up</button>
+                <button id="navLoginBtn" class="nav-link" type="button">Login</button>
+            </div>
+        </nav>
+
+        <div class="auth-card">
+            <section id="signupPanel" class="tab-panel">
+                <h2>Create Account</h2>
+                <p class="muted auth-copy">Create a new account.</p>
+                <label class="field">
+                    <span>Username</span>
+                    <input id="signupUsername" type="text" placeholder="Username">
+                </label>
+                <label class="field password-field">
+                    <span>Password</span>
+                    <div class="password-wrap">
+                        <input id="signupPassword" type="password" placeholder="Password">
+                        <button id="toggleSignupPassword" class="password-toggle" type="button">Show</button>
+                    </div>
+                </label>
+                <button id="signupBtn" class="btn btn-primary" type="button">Create Account</button>
+                <div class="auth-divider" aria-hidden="true">
+                    <span></span>
+                    <strong>or</strong>
+                    <span></span>
+                </div>
+                <button id="signupGoogleBtn" class="btn btn-google" type="button">
+                    <span class="google-mark">G</span>
+                    <span>Continue with Google</span>
+                </button>
+            </section>
+
+            <section id="loginPanel" class="tab-panel hidden">
+                <h2>Welcome Back</h2>
+                <p class="muted auth-copy">Login with an existing account.</p>
+                <label class="field">
+                    <span>Username</span>
+                    <input id="loginUsername" type="text" placeholder="Username">
+                </label>
+                <label class="field password-field">
+                    <span>Password</span>
+                    <div class="password-wrap">
+                        <input id="loginPassword" type="password" placeholder="Password">
+                        <button id="toggleLoginPassword" class="password-toggle" type="button">Show</button>
+                    </div>
+                </label>
+                <button id="loginBtn" class="btn btn-primary" type="button">Login</button>
+                <div class="auth-divider" aria-hidden="true">
+                    <span></span>
+                    <strong>or</strong>
+                    <span></span>
+                </div>
+                <button id="loginGoogleBtn" class="btn btn-google" type="button">
+                    <span class="google-mark">G</span>
+                    <span>Continue with Google</span>
+                </button>
+            </section>
+
+            <div id="authMessage" class="message message-neutral hidden"></div>
+        </div>
+    </section>
+
+    <section id="homeScreen" class="screen hidden">
+        <nav class="top-nav home-nav">
+            <div class="nav-brand">
+                <img class="nav-logo" src="./Gemini_Generated_Image_7r54kz7r54kz7r54.png" alt="Quantity Measurement App logo">
+                <span>Quantity Measurement App</span>
+            </div>
+            <div class="nav-actions">
+                <div class="nav-links">
+                    <button id="navOperationsBtn" class="nav-link nav-link-active" type="button">Operations</button>
+                    <button id="navHistoryBtn" class="nav-link" type="button">History</button>
+                </div>
+                <div class="nav-session">
+                    <span id="navWelcomeUser" class="nav-chip">Username</span>
+                    <button id="logoutBtn" class="nav-link" type="button">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <section id="operationsPage" class="page-panel">
+            <header class="home-header">
+                <div>
+                    <p class="lead compact">Select a measurement type, enter the values and units, and get the result for comparison, conversion, or arithmetic operations.</p>
+                </div>
+            </header>
+
+            <section class="workspace-grid">
+                <article class="card action-card">
+                    <div class="card-head">
+                        <h3>Operation</h3>
+                        <p>Trigger compare, convert, arithmetic, and unit calculations from one place.</p>
+                    </div>
+
+                    <div class="grid-three">
+                        <label class="field">
+                            <span>Operation</span>
+                            <select id="operation">
+                                <option value="compare">Compare</option>
+                                <option value="convert">Convert</option>
+                                <option value="add">Add</option>
+                                <option value="subtract">Subtract</option>
+                                <option value="multiply">Multiply</option>
+                                <option value="divide">Divide</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Measurement Type</span>
+                            <select id="measurementType">
+                                <option value="LengthUnit">LengthUnit</option>
+                                <option value="WeightUnit">WeightUnit</option>
+                                <option value="VolumeUnit">VolumeUnit</option>
+                                <option value="TemperatureUnit">TemperatureUnit</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="quantity-grid">
+                    <div class="quantity-card">
+                        <h4>First Quantity</h4>
+                        <label class="field">
+                            <span>Value</span>
+                            <input id="thisValue" type="number" step="0.01" value="1">
+                            </label>
+                            <label class="field">
+                                <span>Unit</span>
+                            <select id="thisUnit"></select>
+                        </label>
+                    </div>
+                    <div class="quantity-connector" aria-hidden="true">
+                        <span id="connectorBadge" class="connector-badge">&#8594;</span>
+                    </div>
+                    <div class="quantity-card quantity-card-accent">
+                        <h4>Second Quantity</h4>
+                        <label class="field">
+                            <span>Value</span>
+                                <input id="thatValue" type="number" step="0.01" value="12">
+                            </label>
+                            <label class="field">
+                                <span>Target Unit</span>
+                                <select id="thatUnit"></select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="button-row">
+                        <button id="runOperationBtn" class="btn btn-primary" type="button">Run Operation</button>
+                    </div>
+                </article>
+
+                <article class="card output-card">
+                    <div class="card-head">
+                        <h3>Output</h3>
+                    </div>
+                    <div id="responseViewer" class="response-viewer hidden"></div>
+                </article>
+            </section>
+        </section>
+
+        <section id="historyPage" class="page-panel hidden">
+            <header class="home-header">
+                <div>
+                    <p class="lead compact">Browse saved quantity operations, type-based records, errors, and operation counts from your secured history.</p>
+                </div>
+            </header>
+
+            <section class="workspace-grid history-layout">
+                <article class="card history-card">
+                    <div class="card-head">
+                        <h3>History Filters</h3>
+                        <p>Fetch records by operation, measurement type, errors, or successful count.</p>
+                    </div>
+
+                    <div class="grid-three">
+                        <label class="field">
+                            <span>History by Operation</span>
+                            <select id="historyOperation">
+                                <option value="COMPARE">COMPARE</option>
+                                <option value="CONVERT">CONVERT</option>
+                                <option value="ADD">ADD</option>
+                                <option value="SUBTRACT">SUBTRACT</option>
+                                <option value="MULTIPLY">MULTIPLY</option>
+                                <option value="DIVIDE">DIVIDE</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>History by Type</span>
+                            <select id="historyType">
+                                <option value="LengthUnit">LengthUnit</option>
+                                <option value="WeightUnit">WeightUnit</option>
+                                <option value="VolumeUnit">VolumeUnit</option>
+                                <option value="TemperatureUnit">TemperatureUnit</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Count Operation</span>
+                            <select id="countOperation">
+                                <option value="COMPARE">COMPARE</option>
+                                <option value="CONVERT">CONVERT</option>
+                                <option value="ADD">ADD</option>
+                                <option value="SUBTRACT">SUBTRACT</option>
+                                <option value="MULTIPLY">MULTIPLY</option>
+                                <option value="DIVIDE">DIVIDE</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="button-row">
+                        <button id="historyByOperationBtn" class="btn btn-secondary" type="button">Get Operation History</button>
+                        <button id="historyByTypeBtn" class="btn btn-secondary" type="button">Get Type History</button>
+                        <button id="errorHistoryBtn" class="btn btn-secondary" type="button">Get Error History</button>
+                        <button id="countBtn" class="btn btn-secondary" type="button">Get Count</button>
+                    </div>
+                </article>
+
+                <article class="card history-results-card">
+                    <div class="card-head">
+                        <h3>History Records</h3>
+                    </div>
+                    <div id="historyRecords" class="history-results hidden"></div>
+                </article>
+            </section>
+        </section>
+    </section>
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>
