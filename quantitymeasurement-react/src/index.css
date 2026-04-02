@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply m-0 min-h-screen bg-shell font-sans text-ink;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-[28px] border border-black/10 bg-white/80 shadow-glass backdrop-blur-[18px];
+  }
+
+  .nav-button {
+    @apply min-w-[118px] rounded-[14px] bg-black/5 px-4 py-2.5 text-center font-bold text-ink transition hover:-translate-y-0.5;
+  }
+
+  .nav-button-active {
+    @apply bg-gradient-to-br from-brand to-brand-deep text-white;
+  }
+
+  .primary-button {
+    @apply rounded-[18px] bg-gradient-to-br from-brand to-brand-deep px-5 py-3.5 font-bold text-white shadow-[0_14px_28px_rgba(12,122,107,0.24)] transition hover:-translate-y-0.5;
+  }
+
+  .secondary-button {
+    @apply rounded-[18px] bg-gradient-to-br from-[#ffd5ae] to-[#f1b56e] px-5 py-3.5 font-bold text-ink shadow-[0_14px_26px_rgba(238,150,75,0.2)] transition hover:-translate-y-0.5;
+  }
+
+  .field-shell {
+    @apply w-full rounded-2xl border border-black/10 bg-white/90 px-4 py-3.5 text-ink outline-none transition focus:-translate-y-0.5 focus:border-brand/50 focus:shadow-[0_0_0_4px_rgba(12,122,107,0.12)];
+  }
+}
