@@ -1,6 +1,6 @@
 export const STORAGE_KEY = "quantityMeasurementJwtToken";
 export const USER_KEY = "quantityMeasurementUsername";
-export const BASE_URL = "http://localhost:8082";
+export const BASE_URL = "http://localhost:8080";
 
 export const unitsByMeasurementType = {
   LengthUnit: ["FEET", "INCHES", "YARD", "CENTIMETER"],
