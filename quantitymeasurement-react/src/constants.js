@@ -1,6 +1,7 @@
 export const STORAGE_KEY = "quantityMeasurementJwtToken";
 export const USER_KEY = "quantityMeasurementUsername";
-export const BASE_URL = "http://localhost:8080";
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim() || "http://localhost:8080";
+export const BASE_URL = configuredApiBaseUrl.replace(/\/+$/, "");
 
 export const unitsByMeasurementType = {
   LengthUnit: ["FEET", "INCHES", "YARD", "CENTIMETER"],

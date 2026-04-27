@@ -1,4 +1,4 @@
-# Frontend (frontend2)
+# Frontend (`quantitymeasurement-react`)
 
 This is the React + Vite frontend for the Quantity Measurement App.
 
@@ -23,20 +23,26 @@ The app will be served on the Vite dev server (usually `http://localhost:5173`).
 
 ## Backend
 
-The frontend expects the Spring Boot backend to be running on:
+The frontend reads the backend URL from the `VITE_API_BASE_URL` environment variable.
+
+Create a local `.env` file:
+
+```env
+VITE_API_BASE_URL=http://localhost:8080
+```
+
+For local development, the backend should usually be running on:
 
 ```
-http://localhost:8082
+http://localhost:8080
 ```
-
-You can change this in `src/constants.js` by editing `BASE_URL`.
 
 ## API Details
 
 Base URL (default):
 
 ```
-http://localhost:8082
+http://localhost:8080
 ```
 
 Auth:
@@ -79,6 +85,37 @@ dist/
 ```
 
 You can deploy the `dist/` folder to any static host (Netlify, Vercel, GitHub Pages, S3 + CloudFront, etc.).
+
+## Vercel + Railway setup
+
+For Vercel:
+
+1. Import the `quantitymeasurement-react` folder as the frontend project.
+2. Set `VITE_API_BASE_URL` to your Railway gateway public URL.
+
+Example:
+
+```env
+VITE_API_BASE_URL=https://your-gateway-domain.up.railway.app
+```
+
+For Railway backend:
+
+1. Set `APP_CORS_ALLOWED_ORIGINS` to include your Vercel frontend URL.
+2. Set `APP_FRONTEND_OAUTH_SUCCESS_URL` in `auth-service` to your Vercel frontend URL.
+
+Example:
+
+```env
+APP_CORS_ALLOWED_ORIGINS=https://your-frontend.vercel.app,https://your-gateway-domain.up.railway.app
+APP_FRONTEND_OAUTH_SUCCESS_URL=https://your-frontend.vercel.app
+```
+
+Google OAuth redirect URI:
+
+```text
+https://your-gateway-domain.up.railway.app/login/oauth2/code/google
+```
 
 ## Features
 
